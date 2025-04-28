@@ -1,0 +1,36 @@
+title: Jiwon Park
+description: Personal blog and portfolio
+baseurl: ""
+url: "https://jiwonme.github.io"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+# Theme settings
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Default layout for posts
+defaults:
+  -
+    scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Jiwon Park"
+
+# Exclude files from processing
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - next.config.js
+  - api
+  - vercel.json
+  - .gitignore
+  - README.md 

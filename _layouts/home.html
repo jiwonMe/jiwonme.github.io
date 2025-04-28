@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<div class="home">
+  <h1 class="page-heading">최근 글</h1>
+
+  <ul class="post-list">
+    {% for post in site.posts limit:10 %}
+    <li>
+      <span class="post-meta">{{ post.date | date: "%Y년 %m월 %d일" }}</span>
+      <h2>
+        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h2>
+      {% if post.excerpt %}
+      <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="more-posts">
+    <a href="{{ '/archive' | relative_url }}">모든 글 보기</a>
+  </p>
+</div> 

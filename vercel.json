@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
+  "routes": [
+    {
+      "src": "/api/notion-webhook",
+      "dest": "/api/notion-webhook.js"
+    }
+  ],
+  "env": {
+    "NOTION_API_KEY": "@notion-api-key",
+    "NOTION_DATABASE_ID": "@notion-database-id",
+    "GITHUB_TOKEN": "@github-token",
+    "WEBHOOK_SECRET": "@webhook-secret"
+  }
+} 
