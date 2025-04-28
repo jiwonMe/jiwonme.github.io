@@ -5,7 +5,7 @@
   "routes": [
     {
       "src": "/api/notion-webhook",
-      "dest": "/api/notion-webhook.js"
+      "dest": "/api/notion-webhook"
     }
   ]
 } 
