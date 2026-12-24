@@ -34,12 +34,14 @@
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <!-- The figures by night: their black, grey and red become the ones of the dark theme. -->
+  <filter id="night" color-interpolation-filters="sRGB"><feColorMatrix values=".1443 -.5667 -.5667 0 .976 -.676 -.1565 -.1565 0 .976 -.8776 -.0557 -.0557 0 .976 0 0 0 1 0"/></filter>
   <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
 </svg>
 <a class="skip" href="#formula">애니메이션 건너뛰고 수식 입력하기</a>
 <header>
   <a class="brand" href="#top">1936 SKC Note Math</a>
-  <nav aria-label="주요 메뉴"><a href="#formula">수식 입력</a><a href="#try">문장 쓰기</a><a href="#use">사용법</a><a href="/1936-skc-note-math/about.html">소개글</a></nav>
+  <nav aria-label="주요 메뉴"><a href="#formula">수식 입력</a><a href="#try">문장 쓰기</a><a href="#use">사용법</a><a href="#about">만든 과정</a></nav>
   <div class="tools">
     <a href="https://github.com/jiwonMe/1936-skc-note-math" aria-label="GitHub 저장소" title="GitHub 저장소"><svg viewBox="0 0 24 24" class="solid" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.3-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
     <button id="theme" aria-label="테마 전환"><svg class="icon moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -64,7 +66,7 @@
     </div></section>
     <section data-scene="course" style="--long:3.9"><div class="hold">
       <div class="beat text" data-at=".05 .24"><h2>1936년 8월 9일 오후 3시, 베를린</h2>
-        <p>손기정은 42.195km를 2시간 29분 19초 2에 달려 한국인 첫 올림픽 금메달리스트가 됐다. 서체 이름의 1936은 그해에서 가져왔다.</p></div>
+        <p>손기정은 42.195km를 2시간 29분 19초 2에 달려 한국인 첫 올림픽 금메달리스트가 됐다. 폰트 이름의 1936은 그해에서 가져왔다.</p></div>
       <div class="beat text" data-at=".36 .55"><h2>빼앗긴 이름</h2>
         <p>대회 기록에는 일본 대표 ‘손 기테이’로 적혔다. 나라를 빼앗긴 때였다. 시상식에서 일본 국가가 울리자 그는 고개를 숙였다.</p></div>
       <div class="beat text" data-at=".66 .84"><h2>28km, 순위가 바뀌다</h2>
@@ -86,7 +88,7 @@
     </div></section>
     <section data-scene="bracket" style="--long:2.3"><div class="hold">
       <div class="beat text" data-at=".22 .56"><h2>괄호는 다시 그려진다</h2>
-        <p>작은 괄호를 늘이면 획도 함께 두꺼워진다. 그래서 크기마다 새로 그려, 가장 큰 괄호도 같은 펜으로 쓴 것처럼 보인다.</p></div>
+        <p>크기마다 새로 그려, 가장 큰 괄호도 같은 펜으로 쓴 것처럼 보인다.</p></div>
       <div class="beat text" data-at=".62 .92"><h2>16단계, 그보다 길면 이어 붙인다</h2>
         <p>행이 아무리 많은 행렬도 감싼다. 근호와 화살표, 묶음 괄호도 필요한 만큼 늘어난다.</p></div>
     </div></section>
@@ -134,11 +136,19 @@ f(x) = x² − 4x + 3 = (x − 2)² − 1</textarea></div>
   </section>
 
   <section class="block" id="math">
-    <div class="head"><h2>조판한 수식</h2><p>모두 Typst로 조판해 획으로 옮겼습니다.</p></div>
+    <div class="head"><h2>조판한 수식</h2><p>모두 Typst로 조판했다.</p></div>
     <figure class="wide"><div class="plate" style="--w:11306;--h:2461"><img src="/1936-skc-note-math/assets/math-2.svg" alt="1부터 n까지 제곱의 합은 6분의 n 곱하기 n+1 곱하기 2n+1"><canvas data-draw="squares" aria-hidden="true"></canvas></div><figcaption>1부터 n까지 제곱의 합</figcaption></figure>
     <div class="pair">
       <figure><div class="plate" style="--w:7295;--h:1791"><img src="/1936-skc-note-math/assets/math-3.svg" alt="음의 무한대부터 무한대까지 e의 마이너스 x 제곱의 적분은 루트 파이"><canvas data-draw="gauss" aria-hidden="true"></canvas></div><figcaption>가우스 적분</figcaption></figure>
       <figure><div class="plate" style="--w:10159;--h:2758"><img src="/1936-skc-note-math/assets/math-4.svg" alt="2차 정사각 행렬과 열벡터의 곱"><canvas data-draw="matrix" aria-hidden="true"></canvas></div><figcaption>행렬과 벡터의 곱</figcaption></figure>
+    </div>
+    <div class="notes">
+    <!-- article bare: 미리보기 -->
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/01-narrow.svg" width="345" height="337"><img src="/1936-skc-note-math/assets/figures/01.svg" alt="이차함수의 두 근 사이 넓이를 구하는 풀이" width="720" height="276" loading="lazy"></picture></figure>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/11-narrow.svg" width="345" height="369"><img src="/1936-skc-note-math/assets/figures/11.svg" alt="펜이 지나간 길을 푸리에 급수로 나타내는 설명" width="720" height="301" loading="lazy"></picture></figure>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/09-narrow.svg" width="345" height="170"><img src="/1936-skc-note-math/assets/figures/09.svg" alt="메테인과 수증기의 반응식, 벨 상태, 트랜스포머의 어텐션 식" width="720" height="219" loading="lazy"></picture><figcaption>위에서부터 메테인과 수증기의 반응식, 양자역학의 벨 상태, 인공지능 모델인 트랜스포머의 어텐션 식이다.</figcaption></figure>
+<p>수학 노트에서 시작했지만 화학, 물리, 컴퓨터과학, 천문 수식까지 쓸 수 있다.</p>
+<!-- /article -->
     </div>
     <ul class="papers">
       <li><a href="/1936-skc-note-math/assets/example.pdf">두 근 사이의 넓이</a><span>한글 풀이 2쪽</span></li>
@@ -184,13 +194,141 @@ $ x = (-b plus.minus sqrt(b^2 - 4a c))/(2a) $</code></pre></div>
   noteMath(box);
 &lt;/script&gt;</code></pre></div>
     </div>
-    <div class="actions"><a class="button" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath-Regular.ttf">폰트 내려받기</a><a class="link" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath.zip">예제 포함 ZIP</a><a class="link" href="/1936-skc-note-math/web-math.html">MathJax와 KaTeX에서 쓰기</a><a class="link" href="/1936-skc-note-math/about.html">만든 과정 읽기</a></div>
+    <div class="actions"><a class="button" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath-Regular.ttf">폰트 내려받기</a><a class="link" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath.zip">예제 포함 ZIP</a><a class="link" href="/1936-skc-note-math/web-math.html">MathJax와 KaTeX에서 쓰기</a></div>
+    <!-- article h3: OpenType 기능 | 아직 없는 것 -->
+<div class="row"><h3>OpenType 기능</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/10-narrow.svg" width="345" height="207"><img src="/1936-skc-note-math/assets/figures/10.svg" alt="세운 함수 이름과 고정폭 숫자" width="720" height="230" loading="lazy"></picture></figure>
+<ul>
+<li><strong>첨자용 글자, ssty</strong>첨자의 획이 가늘어 보이지 않도록 따로 만든 글자를 쓴다. Typst와 LaTeX에서는 따로 켜지 않아도 된다.</li>
+<li><strong>이어 쓰는 단어, liga</strong>함수 이름과 단위를 이어 쓴 글자로 바꾼다. Typst와 웹에서는 저절로 켜진다. LaTeX 수식에서 쓰는 설정은 <a href="https://github.com/jiwonMe/1936-skc-note-math#latex">사용 설명서</a>에 적어 두었다.</li>
+<li><strong>세운 함수 이름, ss02</strong>sin, log, max를 기울이지 않고 세워 쓴다. 기울어진 변수와 함수 이름을 구별하고 싶을 때 켠다.</li>
+<li><strong>고정폭 숫자, tnum</strong>숫자의 폭을 모두 같게 한다. 표나 세로셈에서 자릿수를 맞출 때 쓴다.</li>
+<li><strong>웹 수식용, ss01</strong>원화 기호 모양인 역슬래시를 본래의 역슬래시로 바꾸고, 글자 위에 겹쳐 쓰는 악센트를 따로 놓을 수 있는 모양으로 바꾼다. 웹용 CSS에서 자동으로 켠다.</li>
+</ul>
+</div></div>
+<div class="row"><h3>아직 없는 것</h3><div>
+<p>수식용 알파벳 가운데 산세리프와 고정폭, 필기체 소문자와 굵은 필기체는 아직 없다. 겹선체는 대문자를 빼면 소문자 k와 숫자 0, 1만 있다. Typst와 웹에서는 없는 글자만 다른 폰트로 나온다. LaTeX에서는 없는 기호가 빈자리로 남고, 없는 알파벳은 보통의 기울인 글자로 나오므로 다른 수식 폰트를 함께 지정해야 한다. 굵기도 하나뿐이다. 수식의 굵은 글씨는 있지만 한글의 굵은 글씨는 없다. Word와 Windows 화면에서는 아직 확인하지 못했으니, 써보고 어색한 곳을 <a href="https://github.com/jiwonMe/1936-skc-note-math/issues">알려 준다면</a> 다음 버전에서 고칠 수 있을 것이다.</p>
+</div></div>
+<!-- /article -->
+  </section>
+
+  <section class="block" id="about" aria-label="만든 과정">
+    <!-- article: 수식에서 끊기지 않는 손글씨 | 특징 | 스물일곱 번의 수정 -->
+<div class="row"><h2>수식에서 끊기지 않는 손글씨</h2><div>
+<p>한글 손글씨 폰트로 풀이를 쓰다 보면 수식이 나오는 줄에서 손글씨가 끊긴다. 설명은 펜으로 쓴 것 같은데 분수와 적분만 교과서에서 오려 붙인 듯한 인쇄체가 된다. 수식을 조판하려면 글자 모양 말고도 필요한 정보가 있기 때문이다. 근호는 안에 든 식의 높이만큼 자라야 하고, 괄호는 행렬의 줄 수에 맞춰 커져야 하며, 첨자는 앞 글자의 기울기를 보고 자리를 옮겨야 한다. 이런 정보는 OpenType의 MATH 테이블에 담기는데, 한글 폰트에는 대개 이 테이블이 없고 수식용 폰트에는 대개 한글이 없다.</p>
+<p>그래서 한글과 수식을 폰트 하나에 담았다. 바탕으로 삼은 것은 한국저작권위원회가 2022년에 공개한 KCC 손기정체로, 손기정 선수가 편지와 메모에 남긴 글씨에서 출발한 서체다. 멋을 부린 글씨라기보다 할 말을 적어 내려간 글씨에 가까워, 풀이를 적는 데에도 잘 어울린다.</p>
+<p>기본적인 방향은 설명을 쓰던 펜으로 수식까지 그대로 이어 쓴 것처럼 보이게 하자는 것이었다. 그러려면 획의 굵기가 본문과 달라지지 않아야 하고, 원작의 글씨에는 손을 대지 않아야 했다. 한글 11,172자와 기본 라틴 문자 52자의 윤곽과 폭은 원작 그대로 두고, 숫자와 기호와 간격을 거기에 맞춰 고쳤다. 강의 노트나 문제 풀이, 발표 자료에서 딱딱한 인쇄체 대신 사람이 쓴 듯한 수식이 필요했다면 이 폰트가 도움이 되었으면 한다.</p>
+</div></div>
+<div class="row"><h2>특징</h2><div>
+<p>출발점은 손기정체에 수학 기호를 더해 둔 초안이었다. 수식의 꼴은 나왔지만 한 사람이 쓴 것처럼 보이지는 않았다. 예문을 조판해 어색한 곳을 찾아 고치고, 다시 조판해 다음 어색한 곳을 찾는 일을 되풀이했다. 아래의 비교 그림은 같은 식을 초안과 지금의 폰트로 조판한 것이다.</p>
+</div></div>
+<div class="row"><h3>괄호</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/02-narrow.svg" width="345" height="246"><img src="/1936-skc-note-math/assets/figures/02.svg" alt="초안과 현재 폰트의 괄호 비교" width="720" height="123" loading="lazy"></picture><figcaption>초안은 괄호가 커질수록 획이 두꺼워지고, 세 줄 행렬을 다 감싸지 못한다.</figcaption></figure>
+<p>작은 괄호를 그대로 늘이면 획도 함께 늘어난다. 초안의 중괄호는 획이 55에서 시작해 가장 큰 크기에서는 84가 됐다. 글자 크기를 1000으로 놓고 잰 값이니, 한글 ‘가’의 획이 54인 것을 생각하면 행렬 앞에서만 굵은 펜으로 바꿔 쥔 셈이다. 사람은 큰 괄호를 쓴다고 해서 펜을 바꾸지 않는다.</p>
+<p>그래서 늘이는 대신 크기마다 새로 그렸다. 소괄호와 대괄호, 중괄호는 16단계, 근호는 17단계, 꺾쇠는 19단계다. 이제 중괄호의 획은 어느 크기에서나 평균 56이나 57이고, 소괄호는 52에서 54 사이다. 글자 크기의 일곱 배를 넘어가면 양 끝을 그대로 두고 곧은 부분을 이어 붙여 늘인다. 꺾쇠에는 곧게 이어 붙일 부분이 없어 7.9배까지만 커진다.</p>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/07-narrow.svg" width="345" height="195"><img src="/1936-skc-note-math/assets/figures/07.svg" alt="원소가 하나에서 열두 개까지 늘어나는 중괄호" width="720" height="258" loading="lazy"></picture><figcaption>원소가 열둘로 늘어도 같은 펜으로 쓴 획이다.</figcaption></figure>
+</div></div>
+<div class="row"><h3>근호</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/03-narrow.svg" width="345" height="236"><img src="/1936-skc-note-math/assets/figures/03.svg" alt="초안과 현재 폰트의 근호 비교" width="720" height="130" loading="lazy"></picture></figure>
+<p>초안의 근호는 세 가지 크기뿐이라 분수가 들어가면 왼쪽 획이 식의 중간까지만 내려왔고, 식의 아랫부분은 근호 밖으로 빠져나왔다. 높이를 17단계로 나누면서 앞쪽의 짧은 꺾임은 크게 자라지 않게 했다. 손으로 근호를 쓸 때도 처음에 살짝 꺾는 부분은 그대로 두고 뒤따르는 긴 획만 길게 긋기 때문이다. 그림에는 없지만 세제곱근의 3도 근호와 겹치지 않는 자리로 옮겼고, 분수선은 60에서 51로 조금 가늘게 해 글자보다 앞에 나서지 않게 했다.</p>
+</div></div>
+<div class="row"><h3>서로 닮은 글자</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/04-narrow.svg" width="345" height="202"><img src="/1936-skc-note-math/assets/figures/04.svg" alt="초안과 현재 폰트의 1, x, α 비교" width="720" height="96" loading="lazy"></picture></figure>
+<p>본문에서는 글자가 조금 닮아도 앞뒤 말로 구별되지만, 수식에서는 한 글자를 잘못 읽으면 식의 뜻이 달라진다. 초안의 1은 비스듬한 획 하나라 나눗셈의 빗금과 구별하기 어려웠고, 변수 x는 곱셈 기호와 비슷했으며, 그리스 문자 <span class="hand">α</span>는 라틴 문자 a와 모양이 똑같았다. 1에는 위쪽에 짧게 꺾어 들어오는 획을 넣고, x는 획의 처음과 끝을 살짝 휘게 했으며, <span class="hand">α</span>는 두 끝이 오른쪽에서 엇갈리도록 새로 그렸다. <span class="hand">ν</span>, <span class="hand">ρ</span>, <span class="hand">θ</span>도 같은 이유로 손을 봤다. 본문에 쓰는 라틴 문자 x는 원작 그대로이고, 수식의 변수 x만 바뀐다.</p>
+</div></div>
+<div class="row"><h3>합과 곱, 적분</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/06-narrow.svg" width="345" height="217"><img src="/1936-skc-note-math/assets/figures/06.svg" alt="초안과 현재 폰트의 합, 곱, 적분 기호 비교" width="720" height="112" loading="lazy"></picture></figure>
+<p>합과 곱 기호는 폭이 좁아 위아래에 붙는 식에 눌려 보였기 때문에 넓혀 그렸다. 적분은 한 번에 내려 긋는 S자 획으로 다시 그리고 양 끝을 더 굽혔다. 적분 구간의 아래 끝값은 획이 굽은 안쪽으로 조금 들여놓았는데, 이 자리는 한 번에 정하지 못하고 나중에 다시 옮겼다.</p>
+</div></div>
+<div class="row"><h3>첨자</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/05-narrow.svg" width="345" height="217"><img src="/1936-skc-note-math/assets/figures/05.svg" alt="초안과 현재 폰트의 첨자 비교" width="720" height="104" loading="lazy"></picture></figure>
+<p>글자를 줄이면 획도 함께 가늘어진다. 60으로 그은 획은 첨자에서 43, 첨자의 첨자에서는 34가 된다. 한 자루의 펜으로 쓴 글씨에서는 이 차이가 금세 드러나, 지수만 가늘게 적은 것처럼 보인다. 그래서 자주 쓰는 글자마다 첨자용을 두 벌씩 따로 만들었다. 줄였을 때 획이 각각 47과 42쯤 되도록 미리 굵게 해 둔 글자다. 그래도 본문의 획보다는 조금 가늘다. 작은 글자일수록 획이 굵어지면 속이 좁아지기 때문이다.</p>
+</div></div>
+<div class="row"><h3>굵은 글씨와 문자 범위</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/08-narrow.svg" width="345" height="134"><img src="/1936-skc-note-math/assets/figures/08.svg" alt="이탤릭, 굵은 글씨, 그리스 문자, 겹선체, 필기체" width="720" height="96" loading="lazy"></picture></figure>
+<p>초안의 굵은 글씨는 보통체를 그대로 복사한 것이라 벡터 <span class="hand">𝐅</span>와 스칼라 <span class="hand">𝐹</span>가 똑같이 보였다. 원작의 윤곽을 바탕으로 펜만 굵은 것으로 바꾼 듯한 굵은 글씨를 새로 만들었다. 집합에 쓰는 겹선체와 연산자에 쓰는 필기체 대문자도 빠짐없이 갖췄고, 부정과 순서, 집합 관계 기호, 화학 반응 화살표, 양자역학의 브라·켓도 더했다. 뒤에 나오는 프락투어까지 합하면 초안에 없던 문자 670자를 새로 넣었다. 조판 프로그램 Typst의 기본 수학 기호 290개를 기준으로 보면, v1.020에서는 164개를 쓸 수 있었고 지금은 232개를 쓸 수 있다.</p>
+</div></div>
+<div class="row"><h3>화면에서의 농도</h3><div>
+<p>글자 모양을 다 고친 뒤에도 작은 크기에서는 한 줄의 농도가 고르지 않았다. 원인은 힌팅에 있었다. 힌팅은 작은 글자를 화면에 그릴 때 획을 픽셀에 맞추는 명령이다. 초안 파일에서는 한글의 4분의 1에 이 명령이 없었고, 명령이 있는 글자는 12~14px에서 평균 6~9% 진하게 나와(FreeType 기준) 줄 전체가 얼룩져 보였다. 힌팅을 모두 덜어내 농도를 맞췄고, 그 덕에 v1.024에서는 파일도 12.7MB에서 9.6MB로 줄었다.</p>
+</div></div>
+<div class="row"><h3>획의 강약</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/13-narrow.svg" width="345" height="166"><img src="/1936-skc-note-math/assets/figures/13.svg" alt="원작 글자와 새로 그린 기호를 크게 쓴 적분 부등식" width="720" height="134" loading="lazy"></picture><figcaption>라틴 문자는 원작의 글씨이고 적분과 괄호, 부등호는 새로 그렸다.</figcaption></figure>
+<p>획의 평균 굵기를 맞춘 뒤에도 어색함은 남아 있었다. 원작의 글자는 펜을 누를 때 굵어지고 뗄 때 가늘어지는데, 새로 그린 기호는 처음부터 끝까지 굵기가 같아 자를 대고 그은 것처럼 보였다. 원작 라틴 문자의 획에서는 굵기가 평균에서 10%쯤 오르내린다. 새로 그린 기호는 2%쯤이었다. 그래서 획이 꺾이거나 굽는 곳, 시작하고 끝나는 곳마다 누르는 힘이 달라지도록 기호를 모두 다시 그렸고, 이제 9%쯤 오르내린다. 분수선과 근호의 윗줄은 폰트가 아니라 조판 프로그램이 긋는 선이라 여전히 곧고 고르다.</p>
+</div></div>
+<div class="row"><h3>이어 쓰는 이름과 단위</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/14-narrow.svg" width="345" height="302"><img src="/1936-skc-note-math/assets/figures/14.svg" alt="글자를 따로 놓은 함수 이름과 단위, 이어 쓴 함수 이름과 단위" width="720" height="160" loading="lazy"></picture></figure>
+<p>lim이나 cos, km를 손으로 쓸 때는 글자를 하나씩 떼어 놓지 않는다. 폰트에서는 글자마다 정해진 자리가 있어 s i n처럼 벌어져 보였다. 그래서 자주 쓰는 함수 이름과 단위 179개를 단어째 한 글자로 만들었다. 원작 글자의 모양은 그대로 두고 서로 바짝 당겨 놓은 다음, 펜이 떨어지지 않을 자리에는 다음 글자로 넘어가는 획을 그려 이었다. 평소처럼 cos라고 입력하면 이어 쓴 모양으로 바뀌고, cosmos처럼 다른 낱말 속에 있을 때는 바뀌지 않는다.</p>
+</div></div>
+<div class="row"><h3>프락투어</h3><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/15-narrow.svg" width="345" height="180"><img src="/1936-skc-note-math/assets/figures/15.svg" alt="프락투어로 쓴 알파벳과 리 대수, 아이디얼의 식" width="720" height="116" loading="lazy"></picture></figure>
+<p>프락투어는 독일에서 오래 쓰던 활자체로, 수학에서는 리 대수 <span class="hand">𝔤</span>나 소 아이디얼 <span class="hand">𝔭</span>처럼 보통의 기울인 글자와 구별해야 하는 대상을 나타낼 때 쓴다. 활자의 프락투어는 납작한 펜촉으로 쓴 글씨에서 왔기 때문에 굵은 획과 가는 획이 뚜렷이 나뉜다. 그대로 옮기면 한 자루의 펜으로 쓴 이 폰트에서 혼자 인쇄된 글자처럼 보인다. 칠판이나 공책에 프락투어를 쓰는 사람은 굵기 대신 꺾이는 자리와 끝의 삐침으로 글자를 구별하므로, 그 방식을 따라 대문자와 소문자 52자를 그렸다. 작은 크기에서 a와 <span class="hand">𝔞</span>, <span class="hand">𝔯</span>과 <span class="hand">𝔵</span>를 혼동하지 않도록 <span class="hand">𝔞</span>의 윗부분은 두 번 꺾고 <span class="hand">𝔵</span>에는 기준선 아래로 내려오는 꼬리를 달았다. 굵은 글씨도 같은 획을 더 굵은 펜으로 썼다.</p>
+</div></div>
+<div class="row"><h2>스물일곱 번의 수정</h2><div>
+<figure><picture><source media="(max-width:560px)" srcset="/1936-skc-note-math/assets/figures/12-narrow.svg" width="345" height="607"><img src="/1936-skc-note-math/assets/figures/12.svg" alt="초안과 현재 폰트로 조판한 같은 수식 네 줄" width="720" height="284" loading="lazy"></picture></figure>
+<p>폰트는 스물일곱 번에 나누어 고쳤고, 회차마다 예문을 조판한 그림을 <a href="https://github.com/jiwonMe/1936-skc-note-math/tree/main/rounds">저장소에 남겨 두었다</a>. 14회차까지는 같은 예문이고, 그 뒤로는 새로 더한 기호에 맞춰 예문을 바꾸었다. 첫 회차에서 한 일은 빼기 기호를 넣는 것이었다. 초안에는 빼기 기호가 없어 그 자리만 다른 폰트로 나왔다. 그다음에는 등호의 폭을, 그다음에는 숫자 1을 고쳤다. 하나씩 놓고 보면 사소한 수정이지만, 위 그림의 차이는 대부분 이런 수정이 쌓여 생긴 것이다.</p>
+<p>스물네 번째 회차에서는 글자를 하나도 고치지 않았다. 원작의 이용 조건을 CC BY로 잘못 적어 두었던 것을 찾아 SIL 오픈 폰트 라이선스로 바로잡았을 뿐이다. 글자는 그대로지만 쓰는 사람이 지켜야 할 조건이 달라지는 일이라 한 회차로 남겼다.</p>
+</div></div>
+<!-- /article -->
+  </section>
+
+  <section class="block" id="info" aria-label="정보">
+    <!-- article: 정보 -->
+<div class="row"><h2>정보</h2><div>
+<table>
+<tbody>
+<tr>
+<th scope="row">폰트 이름</th>
+<td>1936 SKC Note Math</td>
+</tr>
+<tr>
+<th scope="row">이름의 뜻</th>
+<td>1936은 손기정이 올림픽에서 우승한 해, SKC는 Son Kee-chung의 머리글자</td>
+</tr>
+<tr>
+<th scope="row">이전 이름</th>
+<td>손기정 수학 노트(Songijeong Note Math), v1.018까지</td>
+</tr>
+<tr>
+<th scope="row">최초 배포</th>
+<td>2026. 12. 18.</td>
+</tr>
+<tr>
+<th scope="row">최근 업데이트</th>
+<td>2026. 12. 24.</td>
+</tr>
+<tr>
+<th scope="row">최신 버전</th>
+<td>1.028</td>
+</tr>
+<tr>
+<th scope="row">지원 포맷</th>
+<td>.ttf, .woff2</td>
+</tr>
+<tr>
+<th scope="row">글자 수</th>
+<td>문자 13,273자(한글 11,172자 포함), 글리프 15,866개</td>
+</tr>
+<tr>
+<th scope="row">라이선스</th>
+<td><a href="https://github.com/jiwonMe/1936-skc-note-math/blob/main/OFL.txt">SIL 오픈 폰트 라이선스 1.1</a></td>
+</tr>
+</tbody>
+</table>
+<p>폰트만 따로 판매하지 않는다면 상업적 이용과 수정, 재배포가 모두 가능하다. 다시 배포할 때는 저작권 고지와 라이선스 문서를 함께 넣고, 수정한 폰트도 같은 라이선스로 배포해야 한다. 이 폰트로 만든 문서와 이미지에는 이 조건이 적용되지 않는다.</p>
+</div></div>
+<div class="row"><h3>크레딧</h3><div>
+<p><strong>바탕</strong><br />
+<a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13305046&amp;menuNo=200023">KCC 손기정체</a> © 2022 한국저작권위원회. 디자인: (주)티랩, 디올연구소</p>
+<p><strong>수식 디자인 및 제작</strong><br />
+박지원</p>
+<p>KCC-손기정체는 한국저작권위원회의 상표이며, 1936 SKC Note Math는 위원회의 공식 배포판이 아닌 비공식 파생 서체다. 원작에서 바꾼 내용은 <a href="https://github.com/jiwonMe/1936-skc-note-math/blob/main/NOTICE.md">출처와 변경 내역</a>에 적어 두었다. 1936년 올림픽 마라톤의 기록과 경기 내용은 <a href="https://www.olympedia.org/results/58231">Olympedia</a>를 참고했다.</p>
+</div></div>
+<!-- /article -->
   </section>
 </main>
 <footer>
-  <p class="sign"><a href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest">1936 SKC Note Math v1.028</a> 제작자: 박지원(<a href="mailto:park@jiwon.me">park@jiwon.me</a>)</p>
-  <p>원작 <a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13305046&amp;menuNo=200023">KCC 손기정체</a> © 2022 한국저작권위원회. 원작의 한글을 유지하고 수식을 더한 비공식 파생 서체이며, 원작과 같은 <a href="/1936-skc-note-math/assets/OFL.txt">SIL Open Font License 1.1</a>로 배포합니다. <a href="https://github.com/jiwonMe/1936-skc-note-math/blob/main/NOTICE.md">출처와 변경 내역</a></p>
-  <p>달리기 기록과 경기 내용은 <a href="https://www.olympedia.org/results/58231">Olympedia</a>(구간 사이의 시각은 앞뒤 기록으로 계산), 서체 제작 과정은 <a href="https://www.newsis.com/view/NISX20221118_0002091259">뉴시스</a>, 묘목은 <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2331100050000">국가유산포털</a>과 <a href="https://ko.wikipedia.org/wiki/손기정_월계관_기념수">위키백과</a>를 참고했습니다. 나무 그림은 이미지 생성 도구로 그린 선화를 획으로 옮긴 것입니다. 본문 명조는 고운바탕(<a href="/1936-skc-note-math/assets/serif-OFL.txt">SIL OFL</a>)입니다.</p>
+  <p class="sign"><a href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest">1936 SKC Note Math</a> 제작자: 박지원(<a href="mailto:park@jiwon.me">park@jiwon.me</a>)</p>
+  <p>구간 기록 사이의 시각은 앞뒤 기록으로 계산했다. KCC 손기정체가 만들어진 과정은 <a href="https://www.newsis.com/view/NISX20221118_0002091259">뉴시스</a>, 묘목 이야기는 <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2331100050000">국가유산포털</a>과 <a href="https://ko.wikipedia.org/wiki/손기정_월계관_기념수">위키백과</a>를 참고했다. 나무 그림은 이미지 생성 도구로 그린 선화를 획으로 옮긴 것이다. 본문 명조는 고운바탕(<a href="/1936-skc-note-math/assets/serif-OFL.txt">SIL OFL</a>)이다.</p>
 </footer>
 </body>
 </html>
