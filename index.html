@@ -1,3 +1,196 @@
----
-layout: home
---- 
+<!doctype html>
+<!-- Made by site/home.py in jiwonMe/1936-skc-note-math from docs/index.html. Edit that instead. -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>1936 SKC Note Math</title>
+  <meta name="author" content="박지원 (park@jiwon.me)">
+  <meta name="description" content="손기정 선수의 손글씨에서 시작한 한글 수식 폰트. 베를린 마라톤의 기록을 따라가며 획이 수식이 되는 과정을 보고, 직접 입력해 보세요.">
+  <link rel="canonical" href="https://jiwonme.github.io/1936-skc-note-math/">
+  <meta property="og:title" content="1936 SKC Note Math">
+  <meta property="og:description" content="손기정 선수의 손글씨에서 시작한 한글 수식 폰트">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jiwonme.github.io/1936-skc-note-math/">
+  <meta property="og:image" content="https://jiwonme.github.io/1936-skc-note-math/assets/og.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="모눈종이에 1936 SKC Note Math로 쓴 문장 ‘모든 획은 원의 합이다’와 푸리에 급수">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/1936-skc-note-math/assets/mark.svg">
+  <link rel="preload" href="/1936-skc-note-math/assets/strokes.json" as="fetch" crossorigin>
+  <link rel="preload" href="/1936-skc-note-math/assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{const t=localStorage.getItem('note-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}
+    if('findLastIndex'in[])document.documentElement.classList.add('filmed')</script>
+  <link rel="stylesheet" href="/1936-skc-note-math/assets/note-math.css">
+  <link rel="stylesheet" href="/1936-skc-note-math/style.css">
+  <script defer src="/1936-skc-note-math/assets/note-math.js"></script>
+  <script defer src="/1936-skc-note-math/main.js"></script>
+  <script defer src="/1936-skc-note-math/code.js"></script>
+  <script type="module" src="/1936-skc-note-math/stage.js" onerror="document.documentElement.classList.remove('filmed')"></script>
+  <script type="module" src="/1936-skc-note-math/formula.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+</svg>
+<a class="skip" href="#formula">애니메이션 건너뛰고 수식 입력하기</a>
+<header>
+  <a class="brand" href="#top">1936 SKC Note Math</a>
+  <nav aria-label="주요 메뉴"><a href="#formula">수식 입력</a><a href="#try">문장 쓰기</a><a href="#use">사용법</a><a href="/1936-skc-note-math/about.html">소개글</a></nav>
+  <div class="tools">
+    <a href="https://github.com/jiwonMe/1936-skc-note-math" aria-label="GitHub 저장소" title="GitHub 저장소"><svg viewBox="0 0 24 24" class="solid" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.3-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+    <button id="theme" aria-label="테마 전환"><svg class="icon moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="story">
+    <div class="reel"><div class="screen">
+      <canvas id="film" aria-hidden="true"></canvas>
+      <p id="clock" aria-hidden="true"><b>0.0</b> km<time>0:00:00</time></p>
+    </div></div>
+    <section data-scene="cover" style="--long:1.5"><div class="hold">
+      <h1>모든 획은 원의 합이다</h1>
+      <p class="series note"><math display="block" aria-label="획 z(t)를 원운동의 합으로 나타낸 푸리에 급수"><mrow><mi>z</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></munderover><mrow><mo>(</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>z</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>s</mi></mrow></msup><mspace width=".17em"/><mi>d</mi><mi>s</mi><mo>)</mo></mrow><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>n</mi><mi>t</mi></mrow></msup></mrow></math></p>
+      <div class="beat foot" data-at="0 .15">
+        <p class="lead">손기정 선수의 손글씨에서 시작한 한글 수식 폰트</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath-Regular.ttf">폰트 내려받기</a>
+          <a class="link" href="#formula">수식 입력해 보기</a>
+        </div>
+      </div>
+    </div></section>
+    <section data-scene="course" style="--long:3.9"><div class="hold">
+      <div class="beat text" data-at=".05 .24"><h2>1936년 8월 9일 오후 3시, 베를린</h2>
+        <p>손기정은 42.195km를 2시간 29분 19초 2에 달려 한국인 첫 올림픽 금메달리스트가 됐다. 서체 이름의 1936은 그해에서 가져왔다.</p></div>
+      <div class="beat text" data-at=".36 .55"><h2>빼앗긴 이름</h2>
+        <p>대회 기록에는 일본 대표 ‘손 기테이’로 적혔다. 나라를 빼앗긴 때였다. 시상식에서 일본 국가가 울리자 그는 고개를 숙였다.</p></div>
+      <div class="beat text" data-at=".66 .84"><h2>28km, 순위가 바뀌다</h2>
+        <p>선두로 달리던 사발라가 넘어졌다. 31km 지점부터는 모든 구간 기록에서 손기정이 1위였다.</p></div>
+    </div></section>
+    <section data-scene="lead" style="--long:2"><div class="hold">
+      <div class="beat text" data-at=".5 .92"><h2>25km까지 219초를 벌었다</h2>
+        <p>곡선은 끝까지 같은 속도로 달렸을 때보다 몇 초 먼저 지났는지를 나타낸다. 일찍 번 시간을 마지막 17km에서 나누어 썼다.</p></div>
+    </div></section>
+    <section data-scene="integral" style="--long:2"><div class="hold">
+      <div class="beat text" data-at=".42 .9"><h2>속도를 더하면 거리가 된다</h2>
+        <p>출발부터 결승까지 속도를 적분하면 42.195km다. 달린 길이 그대로 수식 한 줄이 된다.</p></div>
+    </div></section>
+    <section data-scene="note" style="--long:2.5"><div class="hold">
+      <div class="beat text" data-at=".3 .56"><h2>편지와 메모장에 남은 획</h2>
+        <p>2022년 한국저작권위원회가 그 손글씨로 만든 한글 서체를 공개했다. 한글 11,172자를 그대로 두고 수식을 더했다.</p></div>
+      <div class="beat text" data-at=".66 .92"><h2>한글과 수식을 한 필체로</h2>
+        <p>설명을 쓰던 손으로 분수와 근호까지 이어 쓴다. 이탤릭과 그리스 문자, 화학식과 브라·켓도 같은 획이다.</p></div>
+    </div></section>
+    <section data-scene="bracket" style="--long:2.3"><div class="hold">
+      <div class="beat text" data-at=".22 .56"><h2>괄호는 다시 그려진다</h2>
+        <p>작은 괄호를 늘이면 획도 함께 두꺼워진다. 그래서 크기마다 새로 그려, 가장 큰 괄호도 같은 펜으로 쓴 것처럼 보인다.</p></div>
+      <div class="beat text" data-at=".62 .92"><h2>16단계, 그보다 길면 이어 붙인다</h2>
+        <p>행이 아무리 많은 행렬도 감싼다. 근호와 화살표, 묶음 괄호도 필요한 만큼 늘어난다.</p></div>
+    </div></section>
+    <section data-scene="oak" class="last" style="--long:1.9"><div class="hold">
+      <div class="beat text" data-at=".3 .62"><h2>베를린에서 온 나무</h2>
+        <p>우승자에게 준 묘목을 가져와 서울 만리동에 심었다. 월계수가 아니라 참나무였고, 지금도 손기정체육공원에 서 있다.</p></div>
+      <div class="beat text" data-at=".68 1"><h2>이제 직접 써 볼 차례</h2>
+        <p>아래 칸에 수식을 입력하면 같은 획으로 바뀐다.</p></div>
+    </div></section>
+  </div>
+
+  <section class="block" id="formula">
+    <div class="head"><h2>수식 입력</h2><p>LaTeX를 붙여 넣거나 바로 입력하세요. 입력기는 <a href="https://mathlive.io/" target="_blank" rel="noopener">MathLive</a>입니다.</p></div>
+    <div class="editor">
+      <div class="toolbar" aria-label="수식 도구">
+        <button data-insert="\frac{#@}{#?}" title="분수">분수</button><button data-insert="\sqrt{#@}">√ 근호</button><button data-insert="^{#?}">x² 지수</button><button data-insert="\sum_{#?}^{#?}#?">∑ 합</button><button data-insert="\int_{#?}^{#?}#?\,dx">∫ 적분</button>
+        <button data-insert="\bra{#@}">⟨ 브라</button><button data-insert="\ket{#@}">켓 ⟩</button>
+        <button id="chem-mode" aria-pressed="false" aria-controls="chem-input">화학식</button>
+        <button id="clear">지우기</button>
+      </div>
+      <math-field id="field" aria-label="수식 입력" placeholder="x^2+y^2" math-virtual-keyboard-policy="manual">x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}</math-field>
+      <input id="chem-input" type="text" hidden aria-label="화학 반응식" spellcheck="false" autocomplete="off" maxlength="500" placeholder="CH4 + H2O &lt;=&gt; CO + 3H2">
+      <div class="preview-label">1936 SKC Note Math</div>
+      <div id="result" class="note" aria-live="polite" aria-label="손글씨 수식 미리보기"></div>
+    </div>
+    <div class="formula-footer"><div class="samples"><button data-latex="x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}" aria-pressed="true">근의 공식</button><button data-latex="\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}{6}" aria-pressed="false">제곱합</button><button data-latex="\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt{\pi}" aria-pressed="false">적분</button><button data-latex="\braket{\psi|H|\psi}">기댓값</button><button data-latex="\ket{\Phi^{+}}=\frac{\ket{00}+\ket{11}}{\sqrt{2}}">벨 상태</button><button data-chem="CH4 + H2O &lt;=&gt; CO + 3H2" aria-pressed="false">화학 평형</button><button data-chem="NaCl(s) -&gt; Na+ (aq) + Cl- (aq)" aria-pressed="false">이온</button>
+      <button data-latex="\mathrm{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V" aria-pressed="false">CS · 어텐션</button>
+      <button data-latex="p^\mu=mU^\mu,\quad \gamma=\frac{1}{\sqrt{1-v^2}}" aria-pressed="false">물리 · 상대론</button>
+      <button data-latex="D_L=\sqrt{\frac{L}{4\pi S}}" aria-pressed="false">천문 · 광도 거리</button>
+      <button data-latex="\mathbf{F}=q(\mathbf{E}+\mathbf{v}\times\mathbf{B})" aria-pressed="false">굵은 벡터</button>
+      <button data-latex="\mathfrak{g}=\mathfrak{h}\oplus\bigoplus_{\alpha\in\Delta}\mathfrak{g}_{\alpha}" aria-pressed="false">프락투어 · 리 대수</button>
+      <button data-latex="\underbrace{1+2+\cdots+n}_{n(n+1)/2}" aria-pressed="false">묶음 괄호</button>
+      <button data-latex="A\subsetneq B\implies\overline{B}\subsetneq\overline{A}" aria-pressed="false">집합과 명제</button></div>
+      <button class="link" id="copy-latex"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">LaTeX 복사</span></button></div>
+    <p class="caption" id="chem-hint" hidden>원자 수는 H2O, 전하는 SO4^2-, 평형은 &lt;=&gt;로 입력하세요. LaTeX로 복사하면 <code>\ce{…}</code>로 감쌉니다. <a href="/1936-skc-note-math/assets/chemistry.pdf">화학 노트 PDF ↗</a></p>
+    <p class="caption" id="math-hint">미리보기는 브라우저의 MathML 조판이라 Typst와 간격이 다를 수 있습니다.</p>
+  </section>
+
+  <section class="block" id="try">
+    <div class="head"><h2>문장 쓰기</h2>
+      <div class="controls"><label for="size">크기</label><input type="range" min="22" max="72" value="40" id="size"><output for="size">40px</output><button id="reset-text" aria-label="예문과 크기 초기화" title="초기화"><svg class="icon"><use href="#reset"/></svg></button></div></div>
+    <div class="pad"><textarea id="sample" spellcheck="false" aria-label="손글씨 미리보기 문장" placeholder="여기에 나만의 문장을 써 보세요.">오늘의 수학 노트 : 이차함수의 꼭짓점 찾기
+f(x) = x² − 4x + 3 = (x − 2)² − 1</textarea></div>
+    <div class="samples" aria-label="예문 선택"><button data-text="0" aria-pressed="true">이차함수</button><button data-text="1" aria-pressed="false">삼각함수</button><button data-text="2" aria-pressed="false">한글과 영문</button><button data-text="3" aria-pressed="false">수학 기호</button><button data-text="4" aria-pressed="false">화학식</button></div>
+  </section>
+
+  <section class="block" id="math">
+    <div class="head"><h2>조판한 수식</h2><p>모두 Typst로 조판해 획으로 옮겼습니다.</p></div>
+    <figure class="wide"><div class="plate" style="--w:11306;--h:2461"><img src="/1936-skc-note-math/assets/math-2.svg" alt="1부터 n까지 제곱의 합은 6분의 n 곱하기 n+1 곱하기 2n+1"><canvas data-draw="squares" aria-hidden="true"></canvas></div><figcaption>1부터 n까지 제곱의 합</figcaption></figure>
+    <div class="pair">
+      <figure><div class="plate" style="--w:7295;--h:1791"><img src="/1936-skc-note-math/assets/math-3.svg" alt="음의 무한대부터 무한대까지 e의 마이너스 x 제곱의 적분은 루트 파이"><canvas data-draw="gauss" aria-hidden="true"></canvas></div><figcaption>가우스 적분</figcaption></figure>
+      <figure><div class="plate" style="--w:10159;--h:2758"><img src="/1936-skc-note-math/assets/math-4.svg" alt="2차 정사각 행렬과 열벡터의 곱"><canvas data-draw="matrix" aria-hidden="true"></canvas></div><figcaption>행렬과 벡터의 곱</figcaption></figure>
+    </div>
+    <ul class="papers">
+      <li><a href="/1936-skc-note-math/assets/example.pdf">두 근 사이의 넓이</a><span>한글 풀이 2쪽</span></li>
+      <li><a href="/1936-skc-note-math/assets/quantum.pdf">양자역학 노트</a><span>브라·켓과 양자 게이트 3쪽</span></li>
+      <li><a href="/1936-skc-note-math/assets/chemistry.pdf">화학 노트</a><span>반응식과 평형 상수 2쪽</span></li>
+      <li><a href="/1936-skc-note-math/assets/science.pdf">컴퓨터과학·물리·천문 노트</a><span>arXiv 논문의 식 3쪽</span></li>
+    </ul>
+    <p class="caption">검수지 <a href="/1936-skc-note-math/assets/proof.pdf">기본 수식</a> <a href="/1936-skc-note-math/assets/marks.pdf">그리스 문자와 악센트</a> <a href="/1936-skc-note-math/assets/coverage-proof.pdf">추가한 기호와 문자</a> <a href="/1936-skc-note-math/assets/stretch-proof.pdf">늘어나는 괄호와 화살표</a> <a href="/1936-skc-note-math/assets/bold-proof.pdf">굵은 글씨와 프라임</a> <a href="/1936-skc-note-math/assets/texture-proof.pdf">첨자와 숫자</a> <a href="/1936-skc-note-math/assets/pressure-proof.pdf">획의 강약</a> <a href="/1936-skc-note-math/assets/words-proof.pdf">함수 이름과 단위</a> <a href="/1936-skc-note-math/assets/fraktur-proof.pdf">프락투어</a> <a href="/1936-skc-note-math/assets/quantum-proof.pdf">브라·켓</a> <a href="/1936-skc-note-math/assets/chemistry-proof.pdf">반응식</a> <a href="/1936-skc-note-math/assets/science-proof.pdf">과학 기호</a></p>
+  </section>
+
+  <section class="block" id="use">
+    <div class="head"><h2>사용법</h2><p>쓰는 환경을 고르고 코드를 복사해 붙여 넣으세요.</p></div>
+    <div class="code tabbed">
+      <div class="bar" hidden><div role="tablist" aria-label="사용 환경"><button role="tab" id="tab-latex" aria-controls="use-latex">LaTeX</button><button role="tab" id="tab-typst" aria-controls="use-typst">Typst</button><button role="tab" id="tab-html" aria-controls="use-html">HTML<span> · CDN</span></button></div><button class="copy"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">복사</span></button></div>
+      <div id="use-latex"><p>폰트 파일을 <code>.tex</code> 파일과 같은 폴더에 두고 XeLaTeX이나 LuaLaTeX으로 컴파일하세요. pdfLaTeX에서는 쓸 수 없습니다.</p><pre tabindex="0"><code data-lang="tex">\documentclass{article}
+\usepackage{unicode-math}
+\setmainfont{1936SKCNoteMath-Regular.ttf}
+\setmathfont{1936SKCNoteMath-Regular.ttf}
+
+\begin{document}
+이차방정식의 근의 공식
+\[ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \]
+\end{document}</code></pre></div>
+      <div id="use-typst"><p>폰트를 설치하세요. Typst 웹에서는 폰트 파일을 프로젝트에 올립니다.</p><pre tabindex="0"><code data-lang="typst">#let face = "1936 SKC Note Math"
+#set text(font: face, lang: "ko", size: 17pt)
+#show math.equation: set text(font: face)
+
+이차방정식의 근의 공식
+$ x = (-b plus.minus sqrt(b^2 - 4a c))/(2a) $</code></pre></div>
+      <div id="use-html"><p>내려받을 파일이 없습니다. 폰트와 스크립트를 CDN에서 불러옵니다. MathJax 예제는 <a href="/1936-skc-note-math/web-math.html">따로 정리했습니다</a>.</p><pre tabindex="0"><code data-lang="html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jiwonMe/1936-skc-note-math@v1.028/docs/assets/note-math.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/jiwonMe/1936-skc-note-math@v1.028/docs/assets/note-math.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"&gt;&lt;/script&gt;
+
+&lt;p style="font-family: '1936 SKC Note Math'"&gt;이차방정식의 근의 공식&lt;/p&gt;
+&lt;div class="note" id="formula"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const box = document.querySelector('#formula');
+  const tex = String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`;
+  katex.render(tex, box, { displayMode: true, output: 'mathml' });
+  noteMath(box);
+&lt;/script&gt;</code></pre></div>
+    </div>
+    <div class="actions"><a class="button" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath-Regular.ttf">폰트 내려받기</a><a class="link" href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest/download/1936SKCNoteMath.zip">예제 포함 ZIP</a><a class="link" href="/1936-skc-note-math/web-math.html">MathJax와 KaTeX에서 쓰기</a><a class="link" href="/1936-skc-note-math/about.html">만든 과정 읽기</a></div>
+  </section>
+</main>
+<footer>
+  <p class="sign"><a href="https://github.com/jiwonMe/1936-skc-note-math/releases/latest">1936 SKC Note Math v1.028</a> 제작자: 박지원(<a href="mailto:park@jiwon.me">park@jiwon.me</a>)</p>
+  <p>원작 <a href="https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13305046&amp;menuNo=200023">KCC 손기정체</a> © 2022 한국저작권위원회. 원작의 한글을 유지하고 수식을 더한 비공식 파생 서체이며, 원작과 같은 <a href="/1936-skc-note-math/assets/OFL.txt">SIL Open Font License 1.1</a>로 배포합니다. <a href="https://github.com/jiwonMe/1936-skc-note-math/blob/main/NOTICE.md">출처와 변경 내역</a></p>
+  <p>달리기 기록과 경기 내용은 <a href="https://www.olympedia.org/results/58231">Olympedia</a>(구간 사이의 시각은 앞뒤 기록으로 계산), 서체 제작 과정은 <a href="https://www.newsis.com/view/NISX20221118_0002091259">뉴시스</a>, 묘목은 <a href="https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2331100050000">국가유산포털</a>과 <a href="https://ko.wikipedia.org/wiki/손기정_월계관_기념수">위키백과</a>를 참고했습니다. 나무 그림은 이미지 생성 도구로 그린 선화를 획으로 옮긴 것입니다. 본문 명조는 고운바탕(<a href="/1936-skc-note-math/assets/serif-OFL.txt">SIL OFL</a>)입니다.</p>
+</footer>
+</body>
+</html>
