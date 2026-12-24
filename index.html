@@ -178,9 +178,17 @@ f(x) = x² − 4x + 3 = (x − 2)² − 1</textarea></div>
 
 이차방정식의 근의 공식
 $ x = (-b plus.minus sqrt(b^2 - 4a c))/(2a) $</code></pre></div>
-      <div id="use-html"><p>내려받을 파일이 없습니다. 폰트와 스크립트를 CDN에서 불러옵니다. MathJax 예제는 <a href="/1936-skc-note-math/web-math.html">따로 정리했습니다</a>.</p><pre tabindex="0"><code data-lang="html">&lt;!doctype html&gt;
+      <div id="use-html"><p>내려받을 파일이 없습니다. 폰트와 스크립트를 CDN에서 불러옵니다. 폰트를 불러올 때 <code>font.jiwon.me</code>에 사이트의 도메인과 버전, 날짜, 횟수를 <a href="https://github.com/jiwonMe/1936-skc-note-math#사용처-집계">기록합니다</a>. 원하지 않으면 <code>&lt;style&gt;</code> 부분을 빼세요. MathJax 예제는 <a href="/1936-skc-note-math/web-math.html">따로 정리했습니다</a>.</p><pre tabindex="0"><code data-lang="html">&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jiwonMe/1936-skc-note-math@v1.028/docs/assets/note-math.css"&gt;
+&lt;style&gt;
+  @font-face {
+    font-family: '1936 SKC Note Math';
+    src: url('https://font.jiwon.me/v1.028/note.woff2'),
+         url('https://cdn.jsdelivr.net/gh/jiwonMe/1936-skc-note-math@v1.028/docs/assets/note.woff2');
+    font-display: swap;
+  }
+&lt;/style&gt;
 &lt;script src="https://cdn.jsdelivr.net/gh/jiwonMe/1936-skc-note-math@v1.028/docs/assets/note-math.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"&gt;&lt;/script&gt;
 
